@@ -1,0 +1,32 @@
+from telegram import Update
+from telegram.ext import ApplicationBuilder, CommandHandler, MessageHandler, ContextTypes, filters
+
+TOKEN = 8102844417:AAGDdRsSawZZ3DOcIzwfQNocEz2mTpHbINQ
+
+def smart_reply(text):
+    text = text.lower()
+
+    if "diamond" in text or "الماس" in text:
+        return "💎 تلقاه تحت الأرض غالبًا Y=16 أو أقل"
+
+    if "creeper" in text or "كريبر" in text:
+        return "💥 Creeper ينفجر إذا قرب منك"
+
+    if "iron" in text or "حديد" in text:
+        return "⛏️ الحديد بين Y=0 و Y=64"
+
+    return "🤔 اسأل عن ماينكرافت فقط"
+
+async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    await update.message.reply_text("⛏️ أهلاً بك! اسأل أي شي عن ماينكرافت")
+
+async def handle(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    reply = smart_reply(update.message.text)
+    await update.message.reply_text(reply)
+
+app = ApplicationBuilder().token(TOKEN).build()
+
+app.add_handler(CommandHandler("start", start))
+app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, handle))
+
+app.run_polling()
